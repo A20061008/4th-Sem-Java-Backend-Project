@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI E-Commerce Product Catalog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="web/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="home">
+                <img src="web/images/ParvaM_Logo.avif" alt="ParvaM">
+                <span>Catalog AI</span>
+            </a>
+            <nav class="sidebar-nav">
+                <a id="nav-home" class="nav-item" href="home"><i class="fa-solid fa-chart-line"></i><span>Home</span></a>
+                <a id="nav-list" class="nav-item" href="list"><i class="fa-solid fa-store"></i><span>Product List</span></a>
+                <a id="nav-register" class="nav-item" href="register"><i class="fa-solid fa-square-plus"></i><span>Add Product</span></a>
+            </nav>
+            <a class="logout-link" href="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">AI-oriented commerce console</span>
+                    <h1>Product Catalog</h1>
+                </div>
+                <button class="cart-pill" type="button" onclick="openCartPanel()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Cart</span>
+                    <strong id="cart-count">0</strong>
+                </button>
+            </header>
+            {{CONTENT}}
+        </main>
+    </div>
+
+    <aside id="cart-panel" class="cart-panel" aria-hidden="true">
+        <div class="cart-panel-header">
+            <h2>Cart</h2>
+            <button class="icon-button" type="button" onclick="closeCartPanel()" title="Close cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <button class="btn btn-danger full-width" type="button" onclick="clearCart()" style="margin-bottom: 16px;"><i class="fa-solid fa-trash-can"></i> Clear Cart</button>
+            <h4 class="checkout-title">Checkout with</h4>
+            <div class="checkout-options">
+                <button class="btn btn-razorpay full-width" type="button" onclick="checkout('Razorpay')">
+                    <i class="fa-regular fa-credit-card"></i> Razorpay
+                </button>
+                <button class="btn btn-gpay full-width" type="button" onclick="checkout('Google Pay')">
+                    <i class="fa-brands fa-google-pay"></i> Google Pay
+                </button>
+                <button class="btn btn-paypal full-width" type="button" onclick="checkout('PayPal')">
+                    <i class="fa-brands fa-paypal"></i> PayPal
+                </button>
+            </div>
+        </div>
+    </aside>
+    <div id="cart-backdrop" class="cart-backdrop" onclick="closeCartPanel()"></div>
+    <!-- Payment SDKs (Test Mode) -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://pay.google.com/gp/p/js/pay.js"></script>
+    <script src="https://www.paypal.com/sdk/js?client-id=test&currency=USD"></script>
+    <script src="web/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<section class="delete-panel">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <h2>Delete Product</h2>
+    <p>You are deleting <strong>{{PRODUCT_NAME}}</strong> from <strong>{{PRODUCT_CATEGORY}}</strong>. This action removes it from the catalog.</p>
+    <form action="delete" method="POST">
+        <input type="hidden" name="id" value="{{PRODUCT_ID}}">
+        <a class="btn btn-secondary" href="list"><i class="fa-solid fa-arrow-left"></i> Cancel</a>
+        <button class="btn btn-danger" type="submit"><i class="fa-solid fa-trash-can"></i> Delete</button>
+    </form>
+</section>
+
+<script>document.getElementById('nav-list').classList.add('active');</script>

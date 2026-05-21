@@ -1,0 +1,50 @@
+<section class="form-panel">
+    <div class="panel-header">
+        <div>
+            <span class="eyebrow">Admin</span>
+            <h2>{{FORM_TITLE}}</h2>
+        </div>
+        <a class="btn btn-secondary" href="list"><i class="fa-solid fa-arrow-left"></i> Back</a>
+    </div>
+
+    {{ERROR_MESSAGE}}
+
+    <form action="{{FORM_ACTION}}" method="POST" class="product-form" onsubmit="return validateProductForm(this)">
+        {{PRODUCT_ID_FIELD}}
+        <div class="form-grid">
+            <div class="field">
+                <label for="name">Product Name</label>
+                <input id="name" name="name" type="text" value="{{PRODUCT_NAME}}" placeholder="Wireless Keyboard" required>
+            </div>
+            <div class="field">
+                <label for="categoryId">Category</label>
+                <select id="categoryId" name="categoryId" required>{{CATEGORY_OPTIONS}}</select>
+            </div>
+            <div class="field">
+                <label for="price">Price</label>
+                <input id="price" name="price" type="number" min="1" step="0.01" value="{{PRODUCT_PRICE}}" required>
+            </div>
+            <div class="field">
+                <label for="qty">Quantity</label>
+                <input id="qty" name="qty" type="number" min="0" step="1" value="{{PRODUCT_QTY}}" required>
+            </div>
+            <div class="field full">
+                <label for="imageUrl">Image URL</label>
+                <input id="imageUrl" name="imageUrl" type="url" value="{{PRODUCT_IMAGE}}" placeholder="https://example.com/product.jpg" required>
+            </div>
+            <div class="field full">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="5" placeholder="Enter product features or generate an AI-style description." required>{{PRODUCT_DESCRIPTION}}</textarea>
+            </div>
+        </div>
+        <div class="ai-helper">
+            <button class="btn btn-secondary" type="button" onclick="generateDescription()"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Description</button>
+            <span>Uses product name and category to draft a professional catalog description.</span>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> {{BUTTON_TEXT}}</button>
+        </div>
+    </form>
+</section>
+
+<script>document.getElementById('nav-register').classList.add('active');</script>

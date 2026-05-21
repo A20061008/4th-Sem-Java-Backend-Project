@@ -1,0 +1,32 @@
+<section class="detail-layout">
+    <article class="detail-media">
+        <img src="{{PRODUCT_IMAGE}}" alt="{{PRODUCT_NAME}}" onerror="this.src='web/images/ParvaM_Logo.avif'">
+    </article>
+    <article class="detail-info">
+        <span class="category-chip">{{PRODUCT_CATEGORY}}</span>
+        <h2>{{PRODUCT_NAME}}</h2>
+        <p>{{PRODUCT_DESCRIPTION}}</p>
+        <div class="detail-price">&#8377;{{PRODUCT_PRICE}}</div>
+        <div class="detail-stats">
+            <span><i class="fa-solid fa-box"></i> {{PRODUCT_QTY}} in stock</span>
+            <span><i class="fa-solid fa-bolt"></i> {{STOCK_STATUS}}</span>
+        </div>
+        <div class="detail-actions">
+            <button class="btn btn-primary" type="button" data-name="{{PRODUCT_NAME}}" onclick="addToCart({{PRODUCT_ID}}, this.dataset.name)"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+            <a class="btn btn-secondary" href="edit?id={{PRODUCT_ID}}"><i class="fa-solid fa-pen"></i> Edit</a>
+            <a class="btn btn-danger" href="delete?id={{PRODUCT_ID}}"><i class="fa-solid fa-trash-can"></i> Delete</a>
+        </div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h3>AI Product Recommendations</h3>
+        <span>Related and demand-sensitive picks</span>
+    </div>
+    <div class="recommend-grid">
+        {{RECOMMENDATIONS}}
+    </div>
+</section>
+
+<script>document.getElementById('nav-list').classList.add('active');</script>

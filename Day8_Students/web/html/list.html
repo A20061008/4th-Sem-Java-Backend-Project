@@ -1,0 +1,39 @@
+<section class="toolbar-panel">
+    <form class="catalog-filters" action="list" method="GET">
+        <div class="field grow">
+            <label for="search"><i class="fa-solid fa-magnifying-glass"></i> Smart Search</label>
+            <input id="search" name="search" type="search" value="{{SEARCH_QUERY}}" placeholder="Affordable laptops, shoes under 2000">
+        </div>
+        <div class="field">
+            <label for="category"><i class="fa-solid fa-layer-group"></i> Category</label>
+            <select id="category" name="category">{{CATEGORY_OPTIONS}}</select>
+        </div>
+        <div class="field range-field">
+            <label for="maxPrice"><i class="fa-solid fa-sliders"></i> Max Price: <span id="priceValue">&#8377;{{MAX_PRICE}}</span></label>
+            <input id="maxPrice" name="maxPrice" type="range" min="500" max="200000" step="500" value="{{MAX_PRICE}}">
+            <input name="minPrice" type="hidden" value="{{MIN_PRICE}}">
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-filter"></i> Filter</button>
+        <a class="btn btn-secondary" href="list"><i class="fa-solid fa-rotate-left"></i> Reset</a>
+    </form>
+    <div class="toolbar-summary">
+        <strong>{{RESULT_COUNT}}</strong>
+        <span>matching products</span>
+        <a class="btn btn-secondary" href="register"><i class="fa-solid fa-plus"></i> Add Product</a>
+    </div>
+</section>
+
+<section class="product-grid">
+    {{PRODUCT_CARDS}}
+</section>
+
+<script>
+document.getElementById('nav-list').classList.add('active');
+const maxPrice = document.getElementById('maxPrice');
+const priceValue = document.getElementById('priceValue');
+if (maxPrice && priceValue) {
+    maxPrice.addEventListener('input', () => {
+        priceValue.textContent = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(maxPrice.value);
+    });
+}
+</script>

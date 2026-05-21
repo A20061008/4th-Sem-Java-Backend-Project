@@ -1,0 +1,74 @@
+<section class="hero-band">
+    <div>
+        <span class="eyebrow">Home</span>
+        <h2>AI-ready e-commerce catalog management</h2>
+        <p>Manage products, search the catalog, watch stock signals, and present recommendation-ready product data from one console.</p>
+    </div>
+    <a class="btn btn-primary" href="list"><i class="fa-solid fa-store"></i> View Catalog</a>
+</section>
+
+<section class="stat-grid">
+    <article class="stat-card">
+        <span>Total Products</span>
+        <strong>{{TOTAL_PRODUCTS}}</strong>
+    </article>
+    <article class="stat-card">
+        <span>Categories</span>
+        <strong>{{TOTAL_CATEGORIES}}</strong>
+    </article>
+    <article class="stat-card warning">
+        <span>Low Stock Alerts</span>
+        <strong>{{LOW_STOCK}}</strong>
+    </article>
+    <article class="stat-card">
+        <span>Inventory Value</span>
+        <strong>&#8377;{{INVENTORY_VALUE}}</strong>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel">
+        <div class="panel-header">
+            <h3>Category-wise Product Trend</h3>
+            <span>Analytics Dashboard</span>
+        </div>
+        <canvas id="categoryChart" height="120"></canvas>
+    </article>
+    <article class="panel ai-panel">
+        <div class="panel-header">
+            <h3>AI Enhancements</h3>
+            <span>Design scope</span>
+        </div>
+        <ul class="feature-list">
+            <li><i class="fa-solid fa-wand-magic-sparkles"></i><span>Product recommendations using category, search, and cart signals.</span></li>
+            <li><i class="fa-solid fa-magnifying-glass-chart"></i><span>Smart search for natural language queries like affordable laptops.</span></li>
+            <li><i class="fa-solid fa-pen-nib"></i><span>Description generator for admin-entered product names and features.</span></li>
+            <li><i class="fa-solid fa-brain"></i><span>Customer preference analysis from browsing and cart activity.</span></li>
+            <li><i class="fa-solid fa-boxes-stacked"></i><span>Demand prediction and low-stock inventory alerts.</span></li>
+        </ul>
+    </article>
+</section>
+
+<script>
+document.getElementById('nav-home').classList.add('active');
+const chartCanvas = document.getElementById('categoryChart');
+if (chartCanvas && window.Chart) {
+    new Chart(chartCanvas, {
+        type: 'bar',
+        data: {
+            labels: [{{CATEGORY_LABELS}}],
+            datasets: [{
+                label: 'Products',
+                data: [{{CATEGORY_DATA}}],
+                backgroundColor: ['#0f766e', '#2563eb', '#c2410c', '#7c3aed', '#15803d', '#be123c'],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+}
+</script>
